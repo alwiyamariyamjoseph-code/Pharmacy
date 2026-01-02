@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Add / Edit Medicine{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-capsule"></i> Medicine Form
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <strong>Please fix the errors below:</strong>
+                            {{ form.errors }}
+                        </div>
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Save
+                            </button>
+
+                            <a href="{% url 'medicine_list' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

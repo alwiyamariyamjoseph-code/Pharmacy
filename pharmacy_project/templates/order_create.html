@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create Order{% endblock %}
+
+{% block content %}
+<div class="col-md-6 mx-auto bg-white p-4 shadow rounded">
+    <h3 class="text-center mb-3">Create Order</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn btn-primary w-100">Place Order</button>
+    </form>
+</div>
+{% endblock %}

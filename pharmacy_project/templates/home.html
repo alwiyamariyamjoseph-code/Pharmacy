@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmacy Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+    body {
+        background: url("{% static 'images/pharmacy.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: #fff; /* Optional: makes text readable on dark background */
+    }
+    main { flex: 1; }
+    .navbar-brand span { color: #ffc107; }
+    footer { background-color: rgba(13, 110, 253, 0.9); color: white; }
+    footer a { color: #ffc107; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Optional: overlay to darken background for better readability */
+    .hero-overlay {
+        background-color: rgba(0,0,0,0.5);
+        padding: 5rem 0;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'dashboard' %}">
+            <i class="bi bi-capsule"></i> Pharma<span>Care</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto">
+
+                {% if user.is_authenticated %}
+
+                    {% if user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'medicine_list' %}">Medicines</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'supplier_list' %}">Suppliers</a>
+                    </li>
+
+                    {% if user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'purchase_order_list' %}">Purchase Orders</a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'notifications' %}">
+                            <i class="bi bi-bell"></i> Notifications
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-warning" href="{% url 'logout' %}">Logout</a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'register' %}">Register</a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ===================== HERO SECTION ===================== -->
+<section class="hero-overlay text-white text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Pharmacy Management System</h1>
+        <p class="fs-5 mb-4">
+            Efficient management of medicines, suppliers, orders, customers & notifications
+        </p>
+        <a href="{% url 'login' %}" class="btn btn-light btn-lg me-2">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg">Register</a>
+
+    </div>
+</section>
+
+
+<!-- ===================== FEATURES ===================== -->
+<section class="container my-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Key Features</h2>
+        <p class="text-muted">Designed based on real pharmacy workflow</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Medicine Management</h5>
+                    <p>Track stock, expiry dates & prices with automatic alerts.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Supplier & Purchase Orders</h5>
+                    <p>Manage vendors, create purchase orders, and track payments.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Orders & Sales</h5>
+                    <p>Create customer orders and maintain complete sales history.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Customer Loyalty</h5>
+                    <p>Reward customers with loyalty points and view their purchase history.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Internal Notifications</h5>
+                    <p>Receive alerts for low stock, expiring medicines, and order confirmations.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Secure Role Access</h5>
+                    <p>Admin-only management & customer-only order history.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="mt-5 pt-4 pb-3">
+    <div class="container">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold">PharmaCare</h5>
+                <p>Complete pharmacy management system for medicines, suppliers, customers & orders.</p>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold">Modules</h6>
+                <ul class="list-unstyled">
+                    <li>Medicine Management</li>
+                    <li>Supplier & Purchase Orders</li>
+                    <li>Customer Loyalty</li>
+                    <li>Internal Notifications</li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold">Contact</h6>
+                <p><i class="bi bi-envelope"></i> support@pharmacare.com</p>
+                <p><i class="bi bi-telephone"></i> +91 8590659724</p>
+            </div>
+
+        </div>
+
+        <hr class="border-light">
+
+        <div class="text-center">
+            <small>© 2025 PharmaCare | Built with Django & Bootstrap</small>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

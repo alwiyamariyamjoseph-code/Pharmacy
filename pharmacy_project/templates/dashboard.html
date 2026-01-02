@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Admin Dashboard</h3>
+
+<div class="row g-4">
+
+    <!-- Medicines -->
+    <div class="col-md-3">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-capsule-pill"></i> Medicines</h5>
+                <p class="card-text fs-3">{{ total_medicines }}</p>
+                <a href="{% url 'medicine_list' %}" class="text-white">View List</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock -->
+    <div class="col-md-3">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-exclamation-triangle"></i> Low Stock</h5>
+                <p class="card-text fs-3">{{ low_stock_count }}</p>
+                <a href="{% url 'medicine_list' %}" class="text-white">Check Medicines</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Suppliers -->
+    <div class="col-md-3">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-truck"></i> Suppliers</h5>
+                <p class="card-text fs-3">{{ total_suppliers }}</p>
+                <a href="{% url 'supplier_list' %}" class="text-white">View Suppliers</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders -->
+    <div class="col-md-3">
+        <div class="card text-white bg-danger h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-bag-check"></i> Orders</h5>
+                <p class="card-text fs-3">{{ total_orders }}</p>
+                <a href="{% url 'order_list' %}" class="text-white">View Orders</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notifications -->
+<div class="card mt-5">
+    <div class="card-header bg-info text-white"><i class="bi bi-bell"></i> Recent Notifications</div>
+    <ul class="list-group list-group-flush">
+        {% for n in notifications %}
+            <li class="list-group-item">
+                {{ n.message }}
+                <small class="text-muted float-end">{{ n.created_at }}</small>
+            </li>
+        {% empty %}
+            <li class="list-group-item">No notifications</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
